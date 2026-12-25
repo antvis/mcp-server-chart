@@ -1,0 +1,23 @@
+README.md
+  s_ec99de6f188e2a::t_f5a61f444734f5 1-3,7-10,15
+  s_ec99de6f188e2a::t_9f2cb557a9c0a5 16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "c3a53f89d4ec0270959b853286102d4fae3c5326",
+  "prompts": {},
+  "sessions": {
+    "s_ec99de6f188e2a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ac2a-6d39-7920-acd7-a441994a699f",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "逍为 <xiaowei.wzw@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_f5a61f444734f5": 1
+  }
+}

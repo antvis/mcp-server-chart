@@ -6,65 +6,55 @@
     "type": "object",
     "properties": {
       "data": {
+        "minItems": 1,
         "type": "array",
         "items": {
           "type": "object",
-          "additionalProperties": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
           "propertyNames": {
             "type": "string"
+          },
+          "additionalProperties": {
+            "type": ["string", "number", "null"]
           }
         },
-        "minItems": 1,
         "description": "Data for spreadsheet, an array of objects where each object represents a row. Keys are column names and values can be string, number, or null. Such as, [{ name: 'John', age: 30 }, { name: 'Jane', age: 25 }]."
       },
       "rows": {
+        "description": "Row header fields for pivot table. When 'rows' or 'values' is provided, the spreadsheet will be rendered as a pivot table.",
         "type": "array",
         "items": {
           "type": "string"
-        },
-        "description": "Row header fields for pivot table. When 'rows' or 'values' is provided, the spreadsheet will be rendered as a pivot table."
+        }
       },
       "columns": {
+        "description": "Column header fields, used to specify the order of columns. For regular tables, this determines column order; for pivot tables, this is used for column grouping.",
         "type": "array",
         "items": {
           "type": "string"
-        },
-        "description": "Column header fields, used to specify the order of columns. For regular tables, this determines column order; for pivot tables, this is used for column grouping."
+        }
       },
       "values": {
+        "description": "Value fields for pivot table. When 'rows' or 'values' is provided, the spreadsheet will be rendered as a pivot table.",
         "type": "array",
         "items": {
           "type": "string"
-        },
-        "description": "Value fields for pivot table. When 'rows' or 'values' is provided, the spreadsheet will be rendered as a pivot table."
+        }
       },
       "theme": {
-        "type": "string",
-        "enum": ["default", "dark"],
         "default": "default",
-        "description": "Set the theme for the spreadsheet, optional, default is 'default'."
+        "description": "Set the theme for the spreadsheet, optional, default is 'default'.",
+        "type": "string",
+        "enum": ["default", "dark"]
       },
       "width": {
-        "type": "number",
         "default": 600,
-        "description": "Set the width of chart, default is 600."
+        "description": "Set the width of chart, default is 600.",
+        "type": "number"
       },
       "height": {
-        "type": "number",
         "default": 400,
-        "description": "Set the height of chart, default is 400."
+        "description": "Set the height of chart, default is 400.",
+        "type": "number"
       }
     },
     "required": ["data"]

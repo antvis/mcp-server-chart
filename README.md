@@ -1,10 +1,18 @@
-# MCP Server Chart 
+<div align="center">
+
+# MCP Server Chart
 
 A Model Context Protocol server for generating charts using [AntV](https://github.com/antvis/). We can use this mcp server for _chart generation_ and _data analysis_.
+
+<a href="https://trendshift.io/repositories/15839?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-15839" target="_blank" rel="noopener noreferrer">
+  <img src="https://trendshift.io/api/badge/repositories/15839" alt="antvis/mcp-server-chart | Trendshift" width="250" height="55" />
+</a>
 
 ![](https://badge.mcpx.dev?type=server "MCP Server") [![build](https://github.com/antvis/mcp-server-chart/actions/workflows/build.yml/badge.svg)](https://github.com/antvis/mcp-server-chart/actions/workflows/build.yml) [![npm Version](https://img.shields.io/npm/v/@antv/mcp-server-chart.svg)](https://www.npmjs.com/package/@antv/mcp-server-chart) [![npm License](https://img.shields.io/npm/l/@antv/mcp-server-chart.svg)](https://www.npmjs.com/package/@antv/mcp-server-chart) [![codecov](https://codecov.io/gh/antvis/mcp-server-chart/graph/badge.svg?token=7R98VGO5GL)](https://codecov.io/gh/antvis/mcp-server-chart) [![Listed on Skillselion](https://skillselion.com/badge/mcp/tool/io.github.antvis/mcp-server-chart.svg)](https://skillselion.com/mcp/tool/io.github.antvis/mcp-server-chart) ![Visitors](https://hitscounter.dev/api/hit?url=https://github.com/antvis/mcp-server-chart&label=Visitors&icon=graph-up&color=%23dc3545&message=&style=flat&tz=UTC)
 
 <img width="768" alt="mcp-server-chart technical digram" src="https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*XVH-Srg-b9UAAAAAgGAAAAgAemJ7AQ/fmt.avif" />
+
+</div>
 
 This is a TypeScript-based MCP server that provides chart generation capabilities. It allows you to create various types of charts through MCP tools. You can also use it in [Dify](https://marketplace.dify.ai/plugins/antv/visualization).
 

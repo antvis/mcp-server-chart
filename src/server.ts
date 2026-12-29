@@ -35,12 +35,6 @@ export function createServer(): Server {
     logger.error("Server encountered an error, shutting down", e);
   };
 
-  process.on("SIGINT", async () => {
-    logger.info("SIGINT received, shutting down server...");
-    await server.close();
-    process.exit(0);
-  });
-
   return server;
 }
 
@@ -87,7 +81,23 @@ function setupToolHandlers(server: Server): void {
  */
 export async function runStdioServer(): Promise<void> {
   const server = createServer();
-  await startStdioMcpServer(server);
+  // Signal handlers are process-scoped, not connection-scoped. HTTP and SSE
+  // create a fresh server for each request or connection.
+  const shutdown = async () => {
+    logger.info("SIGINT received, shutting down server...");
+    await server.close();
+    process.exit(0);
+  };
+  process.once("SIGINT", shutdown);
+  server.onclose = () => {
+    process.removeListener("SIGINT", shutdown);
+  };
+  try {
+    await startStdioMcpServer(server);
+  } catch (error) {
+    process.removeListener("SIGINT", shutdown);
+    throw error;
+  }
 }
 
 /**

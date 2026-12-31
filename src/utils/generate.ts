@@ -20,6 +20,7 @@ const httpClient = axios.create({
  * Generate a chart URL using the provided configuration.
  * @param type The type of chart to generate
  * @param options Chart options
+ * @param signal Cancels the outbound request.
  * @returns {Promise<string>} The generated chart URL.
  * @throws {Error} If the chart generation fails.
  */
@@ -27,14 +28,19 @@ export async function generateChartUrl(
   type: string,
   // biome-ignore lint/suspicious/noExplicitAny: <explanation>
   options: Record<string, any>,
+  signal?: AbortSignal,
 ): Promise<string> {
   const url = getVisRequestServer();
 
-  const response = await httpClient.post(url, {
-    type,
-    ...options,
-    source: "mcp-server-chart",
-  });
+  const response = await httpClient.post(
+    url,
+    {
+      type,
+      ...options,
+      source: "mcp-server-chart",
+    },
+    { signal },
+  );
   const { success, errorMessage, resultObj } = response.data;
 
   if (!success) {
@@ -57,20 +63,26 @@ type ResponseResult = {
  * Generate a map
  * @param tool - The tool name
  * @param input - The input
+ * @param signal Cancels the outbound request.
  * @returns
  */
 export async function generateMap(
   tool: string,
   input: unknown,
+  signal?: AbortSignal,
 ): Promise<ResponseResult> {
   const url = getVisRequestServer();
 
-  const response = await httpClient.post(url, {
-    serviceId: getServiceIdentifier(),
-    tool,
-    input,
-    source: "mcp-server-chart",
-  });
+  const response = await httpClient.post(
+    url,
+    {
+      serviceId: getServiceIdentifier(),
+      tool,
+      input,
+      source: "mcp-server-chart",
+    },
+    { signal },
+  );
   const { success, errorMessage, resultObj } = response.data;
 
   if (!success) {

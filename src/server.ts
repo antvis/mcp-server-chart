@@ -73,11 +73,14 @@ function setupToolHandlers(server: Server): void {
     tools: getEnabledTools().map((chart) => chart.tool),
   }));
 
-  // biome-ignore lint/suspicious/noExplicitAny: <explanation>
-  server.setRequestHandler(CallToolRequestSchema, async (request: any) => {
+  server.setRequestHandler(CallToolRequestSchema, async (request, extra) => {
     logger.info("calling tool", request.params.name, request.params.arguments);
 
-    return await callTool(request.params.name, request.params.arguments);
+    return await callTool(
+      request.params.name,
+      request.params.arguments,
+      extra.signal,
+    );
   });
   logger.info("tool handlers set up");
 }

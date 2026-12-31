@@ -50,9 +50,15 @@ for (const chartType of Object.values(CHART_TYPE_MAP)) {
  * Call a tool to generate a chart based on the provided name and arguments.
  * @param tool The name of the tool to call, e.g., "generate_area_chart".
  * @param args The arguments for the tool, which should match the expected schema for the chart type.
+ * @param signal Cancels an in-flight chart or map request.
  * @returns
  */
-export async function callTool(tool: string, args: object = {}) {
+export async function callTool(
+  tool: string,
+  args: object = {},
+  signal?: AbortSignal,
+) {
+  signal?.throwIfAborted();
   logger.info(`Calling tool: ${tool}`);
   const chartType = CHART_TYPE_MAP[tool as keyof typeof CHART_TYPE_MAP];
 
@@ -86,11 +92,11 @@ export async function callTool(tool: string, args: object = {}) {
 
     if (isMapChartTool) {
       // For map charts, we use the generateMap function, and return the mcp result.
-      const { metadata, ...result } = await generateMap(tool, args);
+      const { metadata, ...result } = await generateMap(tool, args, signal);
       return result;
     }
 
-    const url = await generateChartUrl(chartType, args);
+    const url = await generateChartUrl(chartType, args, signal);
     logger.info(`Generated chart URL: ${url}`);
 
     return {
@@ -108,6 +114,8 @@ export async function callTool(tool: string, args: object = {}) {
     };
     // biome-ignore lint/suspicious/noExplicitAny: <explanation>
   } catch (error: any) {
+    // Cancellation belongs to the caller, not the tool's error response.
+    signal?.throwIfAborted();
     const message = error?.message || "Unknown error";
     logger.error(`Failed to generate chart: ${message}.`);
     if (error instanceof McpError) throw error;
